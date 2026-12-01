@@ -122,7 +122,8 @@ function project(g, tech, languages) {
   return out.join('\n');
 }
 
-const [games, people, tech] = await Promise.all([load('games.json'), load('people.json'), load('tech.json')]);
+const [allGames, people, tech] = await Promise.all([load('games.json'), load('people.json'), load('tech.json')]);
+const games = allGames.filter((g) => g.status !== 'Upcoming');
 const groups = [games.filter((g) => !g.jam), games.filter((g) => g.jam)]
   .map((group) => group.slice().sort(byOrder))
   .filter((group) => group.length);
